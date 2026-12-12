@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDV OS — Admin &amp; Live Reports</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" />
+</head>
+
+<body>
+    <header class="status-bar">
+        <div class="status-left">
+            <span class="brand-pill">ADMIN WORKSPACE</span>
+            <span class="status-chip" id="adm_vin">VIN_SIM_0001</span>
+            <span class="divider">|</span>
+            <span class="mono-meta" id="adm_campaign">Campaign: —</span>
+        </div>
+        <div class="status-right">
+            <span class="state-pill" id="adm_state">IDLE</span>
+            <button type="button" class="btn-secondary" onclick="exportReport()">
+                <span class="material-symbols-rounded icon-sm">download</span>
+                Export JSON
+            </button>
+            <a href="/" class="ota-btn" style="text-decoration: none;">
+                <span class="material-symbols-rounded icon-sm">arrow_back</span>
+                Head Unit
+            </a>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <!-- KPI Strip -->
+        <section class="kpi-grid" aria-label="Live KPIs">
+            <article class="kpi-card">
+                <span class="widget-label">OTA AGENT STATE</span>
+                <strong class="kpi-val" id="kpi_state">IDLE</strong>
+                <span class="mono-meta" id="kpi_job">Job: —</span>
+            </article>
+            <article class="kpi-card">
+                <span class="widget-label">ACTIVE DTCs</span>
+                <strong class="kpi-val" id="kpi_dtcs">0</strong>
+                <span class="mono-meta" id="kpi_freeze">SoC 50% | Gear P</span>
+            </article>
+            <article class="kpi-card">
+                <span class="widget-label">TRACE EVENTS</span>
+                <strong class="kpi-val" id="kpi_traces">0</strong>
+                <span class="mono-meta" id="kpi_updated">Last sync: —</span>
+            </article>
+            <article class="kpi-card">
+                <span class="widget-label">ZTNA ENFORCEMENT</span>
+                <strong class="kpi-val" id="kpi_ztna">OFF</strong>
+                <span class="mono-meta">clops SSH / Bearer Gate</span>
+            </article>
+        </section>
+
+        <!-- ECU Fleet Table -->
+        <section class="admin-panel" aria-label="ECU Status Report">
+            <div class="trace-header">
+                <h2>ECU Fleet &amp; A/B Bank Report</h2>
+                <button type="button" class="btn-secondary" onclick="fetchAdminReport()">
+                    <span class="material-symbols-rounded icon-sm">refresh</span>
+                    Refresh
+                </button>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ECU ID</th>
+                            <th>Mode</th>
+                            <th>Active Slot</th>
+                            <th>Slot A Version</th>
+                            <th>Slot B Version</th>
+                            <th>Monotonic Counter</th>
+                            <th>UDS Session</th>
+                            <th>DTCs</th>
+                            <th>FoD Features</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adm_ecu_tbody">
+                        <tr><td colspan="9" class="trace-empty">Loading ECU telemetry...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- DTCs + Event Summary -->
+        <div class="admin-split">
+            <section class="admin-panel" aria-label="Diagnostic Trouble Codes">
+                <div class="trace-header">
+                    <h2>Active DTCs (UDS 0x19 0x02)</h2>
+                    <div style="display: flex; gap: 8px;">
+                        <button type="button" class="btn-secondary" onclick="clearAllDtcs('engine')">Clear Engine</button>
+                        <button type="button" class="btn-secondary" onclick="clearAllDtcs('adas')">Clear ADAS</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ECU</th>
+                                <th>Code</th>
+                                <th>Severity</th>
+                                <th>Description</th>
+                                <th>Version</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adm_dtc_tbody">
+                            <tr><td colspan="5" class="trace-empty">No active DTCs.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="admin-panel" aria-label="Trace Event Breakdown">
+                <div class="trace-header">
+                    <h2>Event Breakdown</h2>
+                    <span class="mono-meta">Last 100 events</span>
+                </div>
+                <div id="adm_event_summary" class="summary-chips"></div>
+            </section>
+        </div>
+
+        <!-- Live Audit Log -->
+        <section class="admin-panel" aria-label="Live Audit Trace">
+            <div class="trace-header">
+                <h2>Live Audit &amp; Telemetry Stream</h2>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <select id="adm_svc_filter" onchange="renderTraces()" class="filter-select" aria-label="Filter by service">
+                        <option value="all">All Services</option>
+                        <option value="gateway">gateway</option>
+                        <option value="backend">backend</option>
+                        <option value="control-plane">control-plane</option>
+                        <option value="ecu-engine">ecu-engine</option>
+                        <option value="ecu-adas">ecu-adas</option>
+                    </select>
+                </div>
+            </div>
+            <div class="trace-list admin-trace-list" id="adm_trace_list">
+                <div class="trace-empty">Waiting for events...</div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+
+</html>

@@ -33,3 +33,39 @@
 {"timestamp": "2026-12-12T09:51:39.010255Z", "service": "control-plane", "event": "JOB_STATUS_UPDATE", "metadata": {"job_id": "job-26864e18", "status": "CONFIRMING", "details": ""}}
 {"timestamp": "2026-12-12T09:51:40.016166Z", "service": "gateway", "event": "STATE_TRANSITION", "metadata": {"from": "CONFIRMING", "to": "WAITING_FOR_APPROVAL", "details": null}}
 {"timestamp": "2026-12-12T09:51:40.019572Z", "service": "control-plane", "event": "JOB_STATUS_UPDATE", "metadata": {"job_id": "job-26864e18", "status": "WAITING_FOR_APPROVAL", "details": ""}}
+{"timestamp": "2026-12-12T10:09:19.201344Z", "service": "gateway", "event": "STATE_TRANSITION", "metadata": {"from": "WAITING_FOR_APPROVAL", "to": "DOWNLOADING", "details": null}}
+{"timestamp": "2026-12-12T10:09:19.211107Z", "service": "control-plane", "event": "JOB_STATUS_UPDATE", "metadata": {"job_id": "job-26864e18", "status": "DOWNLOADING", "details": ""}}
+{"timestamp": "2026-12-12T10:09:20.215569Z", "service": "gateway", "event": "DOWNLOAD_STARTED", "metadata": {"campaign_id": "cam-1797069095"}}
+{"timestamp": "2026-12-12T10:09:20.232937Z", "service": "gateway", "event": "ARTIFACT_VERIFIED", "metadata": {"ecu_id": "engine", "size": 4096}}
+{"timestamp": "2026-12-12T10:09:20.238182Z", "service": "gateway", "event": "ARTIFACT_VERIFIED", "metadata": {"ecu_id": "adas", "size": 4096}}
+{"timestamp": "2026-12-12T10:09:20.238683Z", "service": "gateway", "event": "STATE_TRANSITION", "metadata": {"from": "DOWNLOADING", "to": "STAGED", "details": null}}
+{"timestamp": "2026-12-12T10:09:20.240211Z", "service": "control-plane", "event": "JOB_STATUS_UPDATE", "metadata": {"job_id": "job-26864e18", "status": "STAGED", "details": ""}}
+{"timestamp": "2026-12-12T10:09:21.242312Z", "service": "gateway", "event": "STATE_TRANSITION", "metadata": {"from": "STAGED", "to": "INSTALLING", "details": null}}
+{"timestamp": "2026-12-12T10:09:21.244400Z", "service": "control-plane", "event": "JOB_STATUS_UPDATE", "metadata": {"job_id": "job-26864e18", "status": "INSTALLING", "details": ""}}
+{"timestamp": "2026-12-12T10:09:21.341114Z", "service": "ecu-engine", "event": "FLASH_STARTED", "metadata": {"expected_size": 4096}}
+{"timestamp": "2026-12-12T10:09:24.463744Z", "service": "ecu-engine", "event": "FLASH_COMPLETED", "metadata": {"status": "success"}}
+{"timestamp": "2026-12-12T10:09:24.578489Z", "service": "ecu-adas", "event": "FLASH_STARTED", "metadata": {"expected_size": 4096}}
+{"timestamp": "2026-12-12T10:09:27.692707Z", "service": "ecu-adas", "event": "FLASH_COMPLETED", "metadata": {"status": "success"}}
+{"timestamp": "2026-12-12T10:09:27.712470Z", "service": "gateway", "event": "STATE_TRANSITION", "metadata": {"from": "INSTALLING", "to": "VALIDATING", "details": null}}
+{"timestamp": "2026-12-12T10:09:27.715131Z", "service": "control-plane", "event": "JOB_STATUS_UPDATE", "metadata": {"job_id": "job-26864e18", "status": "VALIDATING", "details": ""}}
+{"timestamp": "2026-12-12T10:09:27.717042Z", "service": "gateway", "event": "STATE_TRANSITION", "metadata": {"from": "VALIDATING", "to": "SUCCEEDED", "details": null}}
+{"timestamp": "2026-12-12T10:09:27.719139Z", "service": "control-plane", "event": "JOB_STATUS_UPDATE", "metadata": {"job_id": "job-26864e18", "status": "SUCCEEDED", "details": ""}}
+{"timestamp": "2026-12-12T10:36:30.520517Z", "service": "backend", "event": "CAMPAIGN_STARTED", "metadata": {"campaign_id": "cam-1797071790"}}
+{"timestamp": "2026-12-12T10:36:30.610178Z", "service": "backend", "event": "MANIFEST_REGISTERED", "metadata": {"manifest_ref": "manifest-cam-1797071790", "targets": 2}}
+{"timestamp": "2026-12-12T10:36:32.611967Z", "service": "backend", "event": "NOTIFICATION_PUBLISHED", "metadata": {"topic": "v1/vehicles/VIN_SIM_0001/ota/notify", "campaign_id": "cam-1797071790"}}
+{"timestamp": "2026-12-12T10:36:32.612255Z", "service": "gateway", "event": "STATE_TRANSITION", "metadata": {"from": "IDLE", "to": "NOTIFIED", "details": null}}
+{"timestamp": "2026-12-12T10:36:33.616861Z", "service": "control-plane", "event": "JOB_CREATED", "metadata": {"job_id": "job-467399d7", "vehicle_id": "VIN_SIM_0001", "campaign_id": "cam-1797071790"}}
+{"timestamp": "2026-12-12T10:36:33.617608Z", "service": "gateway", "event": "STATE_TRANSITION", "metadata": {"from": "NOTIFIED", "to": "CONFIRMING", "details": null}}
+{"timestamp": "2026-12-12T10:36:33.618296Z", "service": "control-plane", "event": "JOB_STATUS_UPDATE", "metadata": {"job_id": "job-467399d7", "status": "CONFIRMING", "details": ""}}
+{"timestamp": "2026-12-12T10:36:34.621177Z", "service": "gateway", "event": "STATE_TRANSITION", "metadata": {"from": "CONFIRMING", "to": "WAITING_FOR_APPROVAL", "details": null}}
+{"timestamp": "2026-12-12T10:36:34.621947Z", "service": "control-plane", "event": "JOB_STATUS_UPDATE", "metadata": {"job_id": "job-467399d7", "status": "WAITING_FOR_APPROVAL", "details": ""}}
+{"timestamp": "2026-12-12T10:51:04.342188Z", "service": "ecu-engine", "event": "DTC_RECORDED", "metadata": {"code": "P0420", "severity": "warning"}}
+{"timestamp": "2026-12-12T10:51:04.553316Z", "service": "gateway", "event": "REMOTE_DIAGNOSTICS_READ", "metadata": {"vehicle_id": "VIN_SIM_0001"}}
+{"timestamp": "2026-12-12T10:59:11.779924Z", "service": "ecu-engine", "event": "DTC_RECORDED", "metadata": {"code": "P0300", "severity": "warning"}}
+{"timestamp": "2026-12-12T10:59:13.295887Z", "service": "gateway", "event": "REMOTE_DIAGNOSTICS_READ", "metadata": {"vehicle_id": "VIN_SIM_0001"}}
+{"timestamp": "2026-12-12T10:59:15.214558Z", "service": "ecu-engine", "event": "DTC_RECORDED", "metadata": {"code": "P0300", "severity": "warning"}}
+{"timestamp": "2026-12-12T10:59:16.777916Z", "service": "gateway", "event": "REMOTE_DIAGNOSTICS_READ", "metadata": {"vehicle_id": "VIN_SIM_0001"}}
+{"timestamp": "2026-12-12T10:59:18.167489Z", "service": "gateway", "event": "REMOTE_DIAGNOSTICS_READ", "metadata": {"vehicle_id": "VIN_SIM_0001"}}
+{"timestamp": "2026-12-12T10:59:21.317035Z", "service": "gateway", "event": "REMOTE_DIAGNOSTICS_READ", "metadata": {"vehicle_id": "VIN_SIM_0001"}}
+{"timestamp": "2026-12-12T11:03:51.912078Z", "service": "ecu-engine", "event": "DTC_RECORDED", "metadata": {"code": "P0420", "severity": "warning"}}
+{"timestamp": "2026-12-12T11:03:52.125031Z", "service": "gateway", "event": "REMOTE_DIAGNOSTICS_READ", "metadata": {"vehicle_id": "VIN_SIM_0001"}}

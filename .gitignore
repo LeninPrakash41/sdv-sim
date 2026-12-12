@@ -11,6 +11,7 @@ dist/
 *.egg-info/
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
 
 # Docker
